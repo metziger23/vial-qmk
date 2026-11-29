@@ -31,7 +31,7 @@ KC_LPRN, KC_Z,         KC_X,          KC_C,              KC_D,            KC_V, 
     ),
 
     [_MEDIA] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
+KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
 KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
 KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI, KC_NO,   KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_TRNS,
 KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   OU_AUTO, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
@@ -148,7 +148,30 @@ bool is_non_basic_symbol(uint16_t keycode) {
     return false;
 }
 
+bool try_detecting_send_string_keycode(uint16_t keycode, keyrecord_t *record)
+{
+    if (!IS_LAYER_ON(_MEDIA) || !record->event.pressed) {
+        return false;
+    }
+
+    if (keycode == KC_7) {
+        SEND_STRING("KC_7 Hello, world!");
+        return true;
+    }
+
+    if (keycode == KC_8) {
+        SEND_STRING("KC_8 Hello, world!");
+        return true;
+    }
+
+    return false;
+}
+
 bool process_record_user(uint16_t keycode, keyrecord_t *record) {
+
+    if (try_detecting_send_string_keycode(keycode, record)) {
+        return false; // Skip further processing of this key
+    }
 
     const bool is_shift_on = (get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT;
     const bool is_ctrl_on = (get_mods() | get_oneshot_mods()) & MOD_MASK_CTRL;
