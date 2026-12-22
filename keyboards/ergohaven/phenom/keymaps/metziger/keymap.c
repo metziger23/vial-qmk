@@ -8,7 +8,7 @@
 #define _VIM2  _ADJUST
 #define _MOUSE _FOUR
 #define _SYM   _FIVE
-#define _FUN   _SIX
+#define _VIM3   _SIX
 #define _REPL  _SEVEN
 #define _REPR  _EIGHT
 
@@ -26,12 +26,12 @@ KC_GRV,  KC_1,         KC_2,          KC_3,              KC_4,            KC_5, 
 KC_LBRC, KC_Q,         KC_W,          KC_F,              LT(_REPL,KC_P),  KC_B,              KC_J,            LT(_REPR,KC_L),  KC_U,             KC_Y,          KC_QUOT,      KC_RBRC,
 KC_COLN, LGUI_T(KC_A), LALT_T(KC_R),  LCTL_T(KC_S),      LSFT_T(KC_T),    RGUI_T(KC_G),      RGUI_T(KC_M),    LSFT_T(KC_N),    LCTL_T(KC_E),     LALT_T(KC_I),  LGUI_T(KC_O), KC_SCLN,
 KC_LPRN, KC_Z,         KC_X,          KC_C,              KC_D,            KC_V,              KC_K,            KC_H,            KC_COMM,          KC_DOT,        KC_SLSH,      KC_RPRN,
-         KC_DQUO, KC_QUES, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_FUN,KC_DEL),            KC_LCBR,       KC_RCBR,
+         KC_DQUO, KC_QUES, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_VIM3,KC_DEL),            KC_LCBR,       KC_RCBR,
                                                                                     KC_MUTE, KC_MUTE
     ),
 
     [_VIM1] = LAYOUT(
-KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
+KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
 KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
 KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI, KC_NO,   KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_TRNS,
 KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   OU_AUTO, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
@@ -74,11 +74,11 @@ KC_LPRN, KC_LABK, KC_PIPE, KC_MINS, KC_RABK, KC_HASH, KC_TRNS, KC_TRNS, KC_COMM,
                                              _______, _______
 	),
 
-	[_FUN] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_TRNS, KC_F12,  KC_F7,   KC_F8,   KC_F9,   KC_PSCR, KC_NO,   KC_NO,   KC_NO,   KC_NO,   QK_BOOT, KC_TRNS,
-KC_TRNS, KC_F11,  KC_F4,   KC_F5,   KC_F6,   KC_SCRL, KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
-KC_TRNS, KC_F10,  KC_F1,   KC_F2,   KC_F3,   KC_PAUS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
+	[_VIM3] = LAYOUT(
+KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
+KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_PSCR, KC_NO,   KC_NO,   KC_NO,   KC_NO,   QK_BOOT, KC_TRNS,
+KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_SCRL, KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
+KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_PAUS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
 _______,  _______,  KC_APP, KC_SPC, KC_TAB, _______, _______, _______,  _______,  _______,
 									_______, _______
 	),
@@ -88,7 +88,7 @@ KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,         KC_TRNS,         K
 KC_TRNS, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,            KC_J,            KC_L,             KC_U,    KC_Y,    KC_QUOT, KC_TRNS,
 KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI,         KC_M,            KC_N,             KC_E,    KC_I,    KC_O,    KC_TRNS,
 KC_TRNS, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,            KC_K,            KC_H,             KC_COMM, KC_DOT,  KC_SLSH, KC_TRNS,
-_______, _______, KC_LSFT, KC_LSFT, KC_LSFT, LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_FUN,KC_DEL), _______, _______,
+_______, _______, KC_LSFT, KC_LSFT, KC_LSFT, LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_VIM3,KC_DEL), _______, _______,
 									_______, _______
 	),
 
@@ -111,7 +111,7 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_MOUSE]  = {ENCODER_CCW_CW(KC_WH_D, KC_WH_U), ENCODER_CCW_CW(KC_WH_D, KC_WH_U)},
     [_VIM2]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_SYM] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [_FUN] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [_VIM3] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_REPL] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_REPR] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
 };
