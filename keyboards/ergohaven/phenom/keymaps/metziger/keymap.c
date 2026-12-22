@@ -3,7 +3,7 @@
 #include "src/eh_pointing.h"
 #include "keymap_russian.h"
 
-#define _MEDIA _LOWER
+#define _VIM1 _LOWER
 #define _NAV   _RAISE
 #define _VIM2  _ADJUST
 #define _MOUSE _FOUR
@@ -26,11 +26,11 @@ KC_GRV,  KC_1,         KC_2,          KC_3,              KC_4,            KC_5, 
 KC_LBRC, KC_Q,         KC_W,          KC_F,              LT(_REPL,KC_P),  KC_B,              KC_J,            LT(_REPR,KC_L),  KC_U,             KC_Y,          KC_QUOT,      KC_RBRC,
 KC_COLN, LGUI_T(KC_A), LALT_T(KC_R),  LCTL_T(KC_S),      LSFT_T(KC_T),    RGUI_T(KC_G),      RGUI_T(KC_M),    LSFT_T(KC_N),    LCTL_T(KC_E),     LALT_T(KC_I),  LGUI_T(KC_O), KC_SCLN,
 KC_LPRN, KC_Z,         KC_X,          KC_C,              KC_D,            KC_V,              KC_K,            KC_H,            KC_COMM,          KC_DOT,        KC_SLSH,      KC_RPRN,
-         KC_DQUO, KC_QUES, LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_FUN,KC_DEL),            KC_LCBR,       KC_RCBR,
+         KC_DQUO, KC_QUES, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_FUN,KC_DEL),            KC_LCBR,       KC_RCBR,
                                                                                     KC_MUTE, KC_MUTE
     ),
 
-    [_MEDIA] = LAYOUT(
+    [_VIM1] = LAYOUT(
 KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,    KC_MINS,
 KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
 KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI, KC_NO,   KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_TRNS,
@@ -59,10 +59,10 @@ _______,  _______,  KC_LPRN, KC_RPRN, KC_UNDS, _______, _______, _______,  _____
 
     [_MOUSE] = LAYOUT(
 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   U_RDO,   U_PST,   U_CPY,   U_CUT,   U_UND,   KC_TRNS,
-KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, EH_SNP,  MS_BTN3, MS_BTN1, EH_SCR,  MS_BTN2, EH_SNP,  KC_TRNS,
-KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   EH_TXT,  MS_BTN4, EH_TXT,  EH_TXT,  MS_BTN5, KC_TRNS,
-_______,  _______,  _______,  _______,  _______, MS_BTN2, MS_BTN1,  MS_BTN3,  _______,  _______,
+KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_MUTE, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_MUTE,
+KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, EH_SNP,  MS_BTN3, MS_BTN1, EH_SCR,  MS_BTN2, EH_SNP,  KC_MPLY,
+KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   EH_TXT,  MS_BTN4, EH_TXT,  EH_TXT,  MS_BTN5, KC_MSTP,
+_______,  _______,  _______,  _______,  _______, MS_BTN2, MS_BTN1,  MS_BTN3,     KC_MSTP, KC_MPLY,
 										_______, _______
     ),
 	[_SYM] = LAYOUT(
@@ -97,7 +97,7 @@ KC_TRNS, KC_TRNS, KC_TRNS,           KC_TRNS,         KC_TRNS,           KC_TRNS
 KC_TRNS, KC_Q,    KC_W,              KC_F,            KC_P,              KC_B,    KC_J,    KC_L,    KC_U,    KC_Y,    KC_QUOT, KC_TRNS,
 KC_TRNS, KC_A,    KC_R,              KC_S,            KC_T,              KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
 KC_TRNS, KC_Z,    KC_X,              KC_C,            KC_D,              KC_V,    KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, KC_TRNS,
-_______, _______, LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT, KC_LSFT, KC_LSFT, _______, _______,
+_______, _______, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT, KC_LSFT, KC_LSFT, _______, _______,
 																_______, _______
 	),
 };
@@ -106,7 +106,7 @@ _______, _______, LT(_MEDIA,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT
 #ifdef ENCODER_MAP_ENABLE
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_BASE]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [_MEDIA] = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI), ENCODER_CCW_CW(RGB_VAD, RGB_VAI)},
+    [_VIM1] = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI), ENCODER_CCW_CW(RGB_VAD, RGB_VAI)},
     [_NAV] = {ENCODER_CCW_CW(KC_LEFT, KC_RIGHT), ENCODER_CCW_CW(KC_LEFT, KC_RIGHT)},
     [_MOUSE]  = {ENCODER_CCW_CW(KC_WH_D, KC_WH_U), ENCODER_CCW_CW(KC_WH_D, KC_WH_U)},
     [_VIM2]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
@@ -150,7 +150,7 @@ bool is_non_basic_symbol(uint16_t keycode) {
 
 bool try_detecting_send_string_keycode(uint16_t keycode, keyrecord_t *record)
 {
-    if (!IS_LAYER_ON(_MEDIA) || !record->event.pressed) {
+    if (!IS_LAYER_ON(_MOUSE) || !record->event.pressed) {
         return false;
     }
 
