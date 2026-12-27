@@ -199,9 +199,7 @@ void try_detecting_vim_layer(uint16_t keycode, keyrecord_t *record) {
         return;
     }
 
-    if ((get_mods() | get_oneshot_mods()) & (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_SHIFT)) {
-        return;
-    }
+    const uint8_t saved_mods = get_mods();
 
     SEND_STRING(SS_LCTL(SS_LALT(SS_LSFT(SS_TAP(X_SPACE)))));
 
@@ -211,6 +209,13 @@ void try_detecting_vim_layer(uint16_t keycode, keyrecord_t *record) {
         SEND_STRING(SS_TAP(X_2));
     else if (IS_LAYER_ON(_VIM3))
         SEND_STRING(SS_TAP(X_3));
+
+    // Re-press held mods AFTER the layer number so it arrives clean.
+    // Don't unregister — let the physical key release handle it,
+    // so the key that passes through process_record_user has the mods.
+    if (saved_mods & MOD_MASK_SHIFT) register_code(KC_LSFT);
+    if (saved_mods & MOD_MASK_CTRL) register_code(KC_LCTL);
+    if (saved_mods & MOD_MASK_ALT) register_code(KC_LALT);
 }
 
 bool try_detecting_send_string_keycode(uint16_t keycode, keyrecord_t *record)
