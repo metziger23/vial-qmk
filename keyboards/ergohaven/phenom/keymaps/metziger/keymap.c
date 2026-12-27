@@ -148,6 +148,71 @@ bool is_non_basic_symbol(uint16_t keycode) {
     return false;
 }
 
+void try_detecting_vim_layer(uint16_t keycode, keyrecord_t *record) {
+    if (!IS_LAYER_ON(_VIM1) && !IS_LAYER_ON(_VIM2) && !IS_LAYER_ON(_VIM3)) {
+        return;
+    }
+
+    switch (keycode) {
+        case KC_LBRC:
+        case KC_Q:
+        case KC_W:
+        case KC_F:
+        case KC_P:
+        case KC_B:
+        case KC_J:
+        case KC_L:
+        case KC_U:
+        case KC_Y:
+        case KC_QUOT:
+        case KC_RBRC:
+        case KC_COLN:
+        case KC_A:
+        case KC_R:
+        case KC_S:
+        case KC_T:
+        case KC_G:
+        case KC_M:
+        case KC_N:
+        case KC_E:
+        case KC_I:
+        case KC_O:
+        case KC_SCLN:
+        case KC_LPRN:
+        case KC_Z:
+        case KC_X:
+        case KC_C:
+        case KC_D:
+        case KC_V:
+        case KC_K:
+        case KC_H:
+        case KC_COMM:
+        case KC_DOT:
+        case KC_SLSH:
+        case KC_RPRN:
+            break;
+        default:
+            return;
+    }
+
+    if (!record->event.pressed) {
+        return;
+    }
+
+    if ((get_mods() | get_oneshot_mods()) & (MOD_MASK_CTRL | MOD_MASK_ALT | MOD_MASK_SHIFT)) {
+        return;
+    }
+
+    SEND_STRING(SS_LCTL(SS_LALT(SS_LSFT(SS_TAP(X_SPACE)))));
+
+    if (IS_LAYER_ON(_VIM1))
+        SEND_STRING(SS_TAP(X_1));
+    else if (IS_LAYER_ON(_VIM2))
+        SEND_STRING(SS_TAP(X_2));
+    else if (IS_LAYER_ON(_VIM3))
+        SEND_STRING(SS_TAP(X_3));
+}
+
 bool try_detecting_send_string_keycode(uint16_t keycode, keyrecord_t *record)
 {
     if (!IS_LAYER_ON(_MOUSE) || !record->event.pressed) {
@@ -172,6 +237,8 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
     if (try_detecting_send_string_keycode(keycode, record)) {
         return false; // Skip further processing of this key
     }
+
+    try_detecting_vim_layer(keycode, record);
 
     const bool is_shift_on = (get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT;
     const bool is_ctrl_on = (get_mods() | get_oneshot_mods()) & MOD_MASK_CTRL;
@@ -302,4 +369,3 @@ const key_override_t *key_overrides[] = (const key_override_t *[]){
   &ru_sft_2, &ru_sft_2, &ru_sft_3, &ru_sft_4, &ru_sft_6, &ru_sft_7,
   NULL
 };
-
