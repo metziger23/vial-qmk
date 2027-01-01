@@ -16,6 +16,20 @@
         { "type": "string", "title": "Label #12", "qsid": 212, "width": 16 },
         { "type": "string", "title": "Label #13", "qsid": 213, "width": 16 },
         { "type": "string", "title": "Label #14", "qsid": 214, "width": 16 },
-        { "type": "string", "title": "Label #15", "qsid": 215, "width": 16 }
+        { "type": "string", "title": "Label #15", "qsid": 215, "width": 16 },
+        { "type": "string", "title": "Label #16", "qsid": 216, "width": 16 },
+        { "type": "string", "title": "Label #17", "qsid": 217, "width": 16 },
+        { "type": "string", "title": "Label #18", "qsid": 218, "width": 16 },
+        { "type": "string", "title": "Label #19", "qsid": 219, "width": 16 },
+        { "type": "string", "title": "Label #20", "qsid": 220, "width": 16 },
+        { "type": "string", "title": "Label #21", "qsid": 221, "width": 16 },
+        { "type": "string", "title": "Label #22", "qsid": 222, "width": 16 },
+        { "type": "string", "title": "Label #23", "qsid": 223, "width": 16 },
+        { "type": "string", "title": "Label #24", "qsid": 224, "width": 16 },
+        { "type": "string", "title": "Label #25", "qsid": 225, "width": 16 },
+        { "type": "string", "title": "Label #26", "qsid": 226, "width": 16 },
+        { "type": "string", "title": "Label #27", "qsid": 227, "width": 16 },
+        { "type": "string", "title": "Label #28", "qsid": 228, "width": 16 },
+        { "type": "string", "title": "Label #29", "qsid": 229, "width": 16 }
     ]
 }

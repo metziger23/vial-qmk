@@ -11,6 +11,7 @@ LV_FONT_DECLARE(eh_font_iosevka_28);
 const char *default_layer_label(uint8_t layer) {
     static const char *PROGMEM default_layer_labels[] = {
         "MAIN", "EXTRA", "RAISE", "ADJST", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVN", "TWLVE", "THRTN", "FRTN", "FIFTN",
+        "SIXTN", "SVNTN", "EGHTN", "NNETN", "TWENT", "TWONE", "TWTWO", "TWTHR", "TWFOR", "TWFIV", "TWSIX", "TWSEV", "TWEIT", "TWNIN",
     };
     return default_layer_labels[layer];
 }

@@ -257,6 +257,7 @@ __attribute__((weak)) uint32_t get_split_lcd_timeout_ms(void) {
 __attribute__((weak)) const char *default_layer_label(uint8_t layer) {
     static const char *PROGMEM default_layer_labels[] = {
         "BASE", "LOWER", "RAISE", "ADJST", "FOUR", "FIVE", "SIX", "SEVEN", "EIGHT", "NINE", "TEN", "ELEVN", "TWLVE", "THRTN", "FRTN", "FIFTN",
+        "SIXTN", "SVNTN", "EGHTN", "NNETN", "TWENT", "TWONE", "TWTWO", "TWTHR", "TWFOR", "TWFIV", "TWSIX", "TWSEV", "TWEIT", "TWNIN",
     };
     return default_layer_labels[layer];
 }
@@ -1603,6 +1604,20 @@ qmk_settings_proto_t kb_protos[KB_SETTINGS_NPROTOS] PROGMEM = {
     DECLARE_SETTING(213, layer_name_get, layer_name_set),
     DECLARE_SETTING(214, layer_name_get, layer_name_set),
     DECLARE_SETTING(215, layer_name_get, layer_name_set),
+    DECLARE_SETTING(216, layer_name_get, layer_name_set),
+    DECLARE_SETTING(217, layer_name_get, layer_name_set),
+    DECLARE_SETTING(218, layer_name_get, layer_name_set),
+    DECLARE_SETTING(219, layer_name_get, layer_name_set),
+    DECLARE_SETTING(220, layer_name_get, layer_name_set),
+    DECLARE_SETTING(221, layer_name_get, layer_name_set),
+    DECLARE_SETTING(222, layer_name_get, layer_name_set),
+    DECLARE_SETTING(223, layer_name_get, layer_name_set),
+    DECLARE_SETTING(224, layer_name_get, layer_name_set),
+    DECLARE_SETTING(225, layer_name_get, layer_name_set),
+    DECLARE_SETTING(226, layer_name_get, layer_name_set),
+    DECLARE_SETTING(227, layer_name_get, layer_name_set),
+    DECLARE_SETTING(228, layer_name_get, layer_name_set),
+    DECLARE_SETTING(229, layer_name_get, layer_name_set),
 #ifndef EH_QMK_SETTINGS_DISABLE_LAYER_LEDS
     DECLARE_SETTING(300, leds_color_get, leds_color_set),
     DECLARE_SETTING(301, leds_color_get, leds_color_set),

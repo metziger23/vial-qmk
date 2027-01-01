@@ -27,6 +27,20 @@
 #define _THIRTEEN 13
 #define _FOURTEEN 14
 #define _FIFTEEN 15
+#define _SIXTEEN 16
+#define _SEVENTEEN 17
+#define _EIGHTEEN 18
+#define _NINETEEN 19
+#define _TWENTY 20
+#define _TWENTYONE 21
+#define _TWENTYTWO 22
+#define _TWENTYTHREE 23
+#define _TWENTYFOUR 24
+#define _TWENTYFIVE 25
+#define _TWENTYSIX 26
+#define _TWENTYSEVEN 27
+#define _TWENTYEIGHT 28
+#define _TWENTYNINE 29
 
 #define BASE      DF(_BASE)
 #define RAISE     MO(_RAISE)
