@@ -21,85 +21,203 @@
 // clang-format off
 // phenom-layout-v0.0.3: align Phenom layers with the layout map; layer 4 uses common pointing modes.
 const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
-    [_BASE] = LAYOUT(
-KC_GRV,  KC_1,         KC_2,          KC_3,              KC_4,            KC_5,              KC_6,            KC_7,            KC_8,             KC_9,          KC_0,         KC_MINS,
-KC_LBRC, KC_Q,         KC_W,          KC_F,              LT(_REPL,KC_P),  KC_B,              KC_J,            LT(_REPR,KC_L),  KC_U,             KC_Y,          KC_QUOT,      KC_RBRC,
-KC_COLN, LGUI_T(KC_A), LALT_T(KC_R),  LCTL_T(KC_S),      LSFT_T(KC_T),    RGUI_T(KC_G),      RGUI_T(KC_M),    LSFT_T(KC_N),    LCTL_T(KC_E),     LALT_T(KC_I),  LGUI_T(KC_O), KC_SCLN,
-KC_LPRN, KC_Z,         KC_X,          KC_C,              KC_D,            KC_V,              KC_K,            KC_H,            KC_COMM,          KC_DOT,        KC_SLSH,      KC_RPRN,
-         KC_DQUO, KC_QUES, LT(_LDR_ESC,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_LDR_ENT,KC_ENT), LT(_SYM,KC_BSPC), LT(_LDR_DEL,KC_DEL),            KC_LCBR,       KC_RCBR,
-                                                                                    KC_MUTE, KC_MUTE
-    ),
+//    ┌───┬───────────┬───────────┬───────────┬───────────────────┬───────────────┐                                     ┌────────────────┬───────────────────┬───────────┬───────────┬───────────┬───┐
+//    │ ` │     1     │     2     │     3     │         4         │       5       │                                     │       6        │         7         │     8     │     9     │     0     │ - │
+//    ├───┼───────────┼───────────┼───────────┼───────────────────┼───────────────┤                                     ├────────────────┼───────────────────┼───────────┼───────────┼───────────┼───┤
+//    │ [ │     q     │     w     │     f     │   LT(_REPL, p)    │       b       │                                     │       j        │   LT(_REPR, l)    │     u     │     y     │     '     │ ] │
+//    ├───┼───────────┼───────────┼───────────┼───────────────────┼───────────────┤                                     ├────────────────┼───────────────────┼───────────┼───────────┼───────────┼───┤
+//    │ : │ LGUI_T(a) │ LALT_T(r) │ LCTL_T(s) │     LSFT_T(t)     │   RGUI_T(g)   │                                     │   RGUI_T(m)    │     LSFT_T(n)     │ LCTL_T(e) │ LALT_T(i) │ LGUI_T(o) │ ; │
+//    ├───┼───────────┼───────────┼───────────┼───────────────────┼───────────────┤                                     ├────────────────┼───────────────────┼───────────┼───────────┼───────────┼───┤
+//    │ ( │     z     │     x     │     c     │         d         │       v       │                                     │       k        │         h         │     ,     │     .     │     /     │ ) │
+//    └───┴───────────┼───────────┼───────────┼───────────────────┼───────────────┼─────────────────┬───────────────────┼────────────────┼───────────────────┼───────────┼───────────┼───────────┴───┘
+//                    │     "     │     ?     │ LT(_LDR_ESC, esc) │ LT(_NAV, spc) │ LT(_MOUSE, tab) │ LT(_LDR_ENT, ent) │ LT(_SYM, bspc) │ LT(_LDR_DEL, del) │     {     │     }     │
+//                    └───────────┴───────────┴───────────────────┴───────────────┼─────────────────┼───────────────────┼────────────────┼───────────────────┴───────────┴───────────┘
+//                                                                                │      mute       │                   │      mute      │
+//                                                                                └─────────────────┘                   └────────────────┘
+[_BASE] = LAYOUT(
+  KC_GRV  , KC_1         , KC_2         , KC_3         , KC_4                 , KC_5             ,                                             KC_6              , KC_7                 , KC_8         , KC_9         , KC_0         , KC_MINS,
+  KC_LBRC , KC_Q         , KC_W         , KC_F         , LT(_REPL, KC_P)      , KC_B             ,                                             KC_J              , LT(_REPR, KC_L)      , KC_U         , KC_Y         , KC_QUOT      , KC_RBRC,
+  KC_COLN , LGUI_T(KC_A) , LALT_T(KC_R) , LCTL_T(KC_S) , LSFT_T(KC_T)         , RGUI_T(KC_G)     ,                                             RGUI_T(KC_M)      , LSFT_T(KC_N)         , LCTL_T(KC_E) , LALT_T(KC_I) , LGUI_T(KC_O) , KC_SCLN,
+  KC_LPRN , KC_Z         , KC_X         , KC_C         , KC_D                 , KC_V             ,                                             KC_K              , KC_H                 , KC_COMM      , KC_DOT       , KC_SLSH      , KC_RPRN,
+                           KC_DQUO      , KC_QUES      , LT(_LDR_ESC, KC_ESC) , LT(_NAV, KC_SPC) , LT(_MOUSE, KC_TAB) , LT(_LDR_ENT, KC_ENT) , LT(_SYM, KC_BSPC) , LT(_LDR_DEL, KC_DEL) , KC_LCBR      , KC_RCBR                              ,
+                                                                                                   KC_MUTE            ,                        KC_MUTE
+),
 
-    [_LDR_ESC] = LAYOUT(
-KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6, KC_F7, KC_F8,   KC_F9,  KC_F10,  KC_F11,
-KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_J,  KC_L,  KC_U,    KC_Y,   KC_QUOT, KC_RBRC,
-KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI, KC_M,  KC_N,  KC_E,    KC_I,   KC_O,    KC_SCLN,
-KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_K,  KC_H,  KC_COMM, KC_DOT, KC_SLSH, KC_RPRN,
-         _______, _______, _______, _______, _______, KC_MSTP, KC_MPLY, KC_MUTE, _______, _______,
-                                             _______, _______
-    ),
+//    ┌─────┬─────────┬──────┬──────┬──────┬──────┐            ┌──────┬──────┬─────┬─────┬─────┬─────┐
+//    │ f12 │   f1    │  f2  │  f3  │  f4  │  f5  │            │  f6  │  f7  │ f8  │ f9  │ f10 │ f11 │
+//    ├─────┼─────────┼──────┼──────┼──────┼──────┤            ├──────┼──────┼─────┼─────┼─────┼─────┤
+//    │     │ QK_BOOT │  no  │  no  │  no  │  no  │            │  j   │  l   │  u  │  y  │  '  │  ]  │
+//    ├─────┼─────────┼──────┼──────┼──────┼──────┤            ├──────┼──────┼─────┼─────┼─────┼─────┤
+//    │     │  lgui   │ lalt │ lctl │ lsft │ rgui │            │  m   │  n   │  e  │  i  │  o  │  ;  │
+//    ├─────┼─────────┼──────┼──────┼──────┼──────┤            ├──────┼──────┼─────┼─────┼─────┼─────┤
+//    │     │   no    │  no  │  no  │  no  │  no  │            │  k   │  h   │  ,  │  .  │  /  │  )  │
+//    └─────┴─────────┼──────┼──────┼──────┼──────┼─────┬──────┼──────┼──────┼─────┼─────┼─────┴─────┘
+//                    │      │      │      │      │     │ mstp │ mply │ mute │     │     │
+//                    └──────┴──────┴──────┴──────┼─────┼──────┼──────┼──────┴─────┴─────┘
+//                                                │     │      │      │
+//                                                └─────┘      └──────┘
+[_LDR_ESC] = LAYOUT(
+  KC_F12  , KC_F1   , KC_F2   , KC_F3   , KC_F4   , KC_F5   ,                     KC_F6   , KC_F7   , KC_F8   , KC_F9   , KC_F10  , KC_F11 ,
+  KC_TRNS , QK_BOOT , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,                     KC_J    , KC_L    , KC_U    , KC_Y    , KC_QUOT , KC_RBRC,
+  KC_TRNS , KC_LGUI , KC_LALT , KC_LCTL , KC_LSFT , KC_RGUI ,                     KC_M    , KC_N    , KC_E    , KC_I    , KC_O    , KC_SCLN,
+  KC_TRNS , KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,                     KC_K    , KC_H    , KC_COMM , KC_DOT  , KC_SLSH , KC_RPRN,
+                      _______ , _______ , _______ , _______ , _______ , KC_MSTP , KC_MPLY , KC_MUTE , _______ , _______                    ,
+                                                              _______ ,           _______
+),
 
-    [_NAV] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   U_RDO,   SELWBAK, SELLINE, SELLUP,   SELWORD,   KC_TRNS,
-KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI, CW_TOGG, KC_LEFT, KC_DOWN, KC_UP,   KC_RGHT, KC_TRNS,
-KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_INS,  KC_HOME, KC_PGDN, KC_PGUP, KC_END,  KC_TRNS,
-     _______,  _______,  _______,  _______,  _______, KC_ENT, KC_BSPC,  KC_DEL,  _______,  _______,
-                                             _______, _______
-    ),
+//    ┌─────┬─────────┬──────┬──────┬──────┬──────┐           ┌─────────┬─────────┬─────────┬────────┬─────────┬─────┐
+//    │     │         │      │      │      │      │           │         │         │         │        │         │     │
+//    ├─────┼─────────┼──────┼──────┼──────┼──────┤           ├─────────┼─────────┼─────────┼────────┼─────────┼─────┤
+//    │     │ QK_BOOT │  no  │  no  │  no  │  no  │           │  U_RDO  │ SELWBAK │ SELLINE │ SELLUP │ SELWORD │     │
+//    ├─────┼─────────┼──────┼──────┼──────┼──────┤           ├─────────┼─────────┼─────────┼────────┼─────────┼─────┤
+//    │     │  lgui   │ lalt │ lctl │ lsft │ rgui │           │ CW_TOGG │  left   │  down   │   up   │  rght   │     │
+//    ├─────┼─────────┼──────┼──────┼──────┼──────┤           ├─────────┼─────────┼─────────┼────────┼─────────┼─────┤
+//    │     │   no    │  no  │  no  │  no  │  no  │           │   ins   │  home   │  pgdn   │  pgup  │   end   │     │
+//    └─────┴─────────┼──────┼──────┼──────┼──────┼─────┬─────┼─────────┼─────────┼─────────┼────────┼─────────┴─────┘
+//                    │      │      │      │      │     │ ent │  bspc   │   del   │         │        │
+//                    └──────┴──────┴──────┴──────┼─────┼─────┼─────────┼─────────┴─────────┴────────┘
+//                                                │     │     │         │
+//                                                └─────┘     └─────────┘
+[_NAV] = LAYOUT(
+  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,                    KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
+  KC_TRNS , QK_BOOT , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,                    U_RDO   , SELWBAK , SELLINE , SELLUP  , SELWORD , KC_TRNS,
+  KC_TRNS , KC_LGUI , KC_LALT , KC_LCTL , KC_LSFT , KC_RGUI ,                    CW_TOGG , KC_LEFT , KC_DOWN , KC_UP   , KC_RGHT , KC_TRNS,
+  KC_TRNS , KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,                    KC_INS  , KC_HOME , KC_PGDN , KC_PGUP , KC_END  , KC_TRNS,
+                      _______ , _______ , _______ , _______ , _______ , KC_ENT , KC_BSPC , KC_DEL  , _______ , _______                    ,
+                                                              _______ ,          _______
+),
 
-	[_LDR_ENT] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_LBRC, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   QK_BOOT, KC_RCBR,
-KC_COLN, KC_A,    KC_R,    KC_S,    KC_T,    KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
-KC_LPRN, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
-_______,  _______,  KC_LPRN, KC_RPRN, KC_UNDS, _______, _______, _______,  _______,  _______,
-										_______, _______
-	),
+//    ┌─────┬─────┬─────┬─────┬─────┬─────┐           ┌──────┬──────┬──────┬──────┬─────────┬─────┐
+//    │     │     │     │     │     │     │           │      │      │      │      │         │     │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤           ├──────┼──────┼──────┼──────┼─────────┼─────┤
+//    │  [  │  q  │  w  │  f  │  p  │  b  │           │  no  │  no  │  no  │  no  │ QK_BOOT │  }  │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤           ├──────┼──────┼──────┼──────┼─────────┼─────┤
+//    │  :  │  a  │  r  │  s  │  t  │  g  │           │ rgui │ lsft │ lctl │ lalt │  lgui   │     │
+//    ├─────┼─────┼─────┼─────┼─────┼─────┤           ├──────┼──────┼──────┼──────┼─────────┼─────┤
+//    │  (  │  z  │  x  │  c  │  d  │  v  │           │  no  │  no  │  no  │  no  │   no    │     │
+//    └─────┴─────┼─────┼─────┼─────┼─────┼─────┬─────┼──────┼──────┼──────┼──────┼─────────┴─────┘
+//                │     │     │  (  │  )  │  _  │     │      │      │      │      │
+//                └─────┴─────┴─────┴─────┼─────┼─────┼──────┼──────┴──────┴──────┘
+//                                        │     │     │      │
+//                                        └─────┘     └──────┘
+[_LDR_ENT] = LAYOUT(
+  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,                     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
+  KC_LBRC , KC_Q    , KC_W    , KC_F    , KC_P    , KC_B    ,                     KC_NO   , KC_NO   , KC_NO   , KC_NO   , QK_BOOT , KC_RCBR,
+  KC_COLN , KC_A    , KC_R    , KC_S    , KC_T    , KC_G    ,                     KC_RGUI , KC_LSFT , KC_LCTL , KC_LALT , KC_LGUI , KC_TRNS,
+  KC_LPRN , KC_Z    , KC_X    , KC_C    , KC_D    , KC_V    ,                     KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_TRNS,
+                      _______ , _______ , KC_LPRN , KC_RPRN , KC_UNDS , _______ , _______ , _______ , _______ , _______                    ,
+                                                              _______ ,           _______
+),
 
-    [_MOUSE] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_MUTE, KC_MPRV, KC_VOLD, KC_VOLU, KC_MNXT, KC_MUTE,
-KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, EH_SNP,  MS_BTN3, MS_BTN1, EH_SCR,  MS_BTN2, EH_SNP,  KC_MPLY,
-KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   EH_TXT,  MS_BTN4, EH_TXT,  EH_TXT,  MS_BTN5, KC_MSTP,
-_______,  _______,  _______,  _______,  _______, MS_BTN2, MS_BTN1,  MS_BTN3,     KC_MSTP, KC_MPLY,
-										_______, _______
-    ),
-	[_SYM] = LAYOUT(
-KC_GRV,  KC_1,    KC_2,    KC_3,    KC_4,    KC_5,    KC_6,    KC_7,    KC_8,    KC_9,    KC_0,     KC_MINS,
-KC_LBRC, KC_TILD, KC_AMPR, KC_PLUS, KC_EXLM, KC_AT,   KC_TRNS, KC_TRNS, KC_BSPC, KC_DEL,  KC_QUOT,  KC_RBRC,
-KC_COLN, KC_CIRC, KC_EQL,  KC_UNDS, KC_DLR,  KC_ASTR, KC_RGUI, KC_LEFT, KC_DOWN, KC_UP,   KC_RIGHT, KC_SCLN,
-KC_LPRN, KC_LABK, KC_PIPE, KC_MINS, KC_RABK, KC_HASH, KC_TRNS, KC_TRNS, KC_COMM, KC_DOT,  KC_SLSH,  KC_RPRN,
-         KC_DQUO, KC_QUES, KC_BSLS, KC_SPC,  KC_PERC, _______, _______, _______, KC_LCBR, KC_RCBR,
-                                             _______, _______
-	),
+//    ┌─────┬─────────┬──────┬──────┬──────┬────────┐               ┌─────────┬─────────┬────────┬─────────┬─────────┬──────┐
+//    │     │         │      │      │      │        │               │         │         │        │         │         │      │
+//    ├─────┼─────────┼──────┼──────┼──────┼────────┤               ├─────────┼─────────┼────────┼─────────┼─────────┼──────┤
+//    │     │ QK_BOOT │  no  │  no  │  no  │   no   │               │  mute   │  mprv   │  vold  │  volu   │  mnxt   │ mute │
+//    ├─────┼─────────┼──────┼──────┼──────┼────────┤               ├─────────┼─────────┼────────┼─────────┼─────────┼──────┤
+//    │     │  lgui   │ lalt │ lctl │ lsft │ EH_SNP │               │ MS_BTN3 │ MS_BTN1 │ EH_SCR │ MS_BTN2 │ EH_SNP  │ mply │
+//    ├─────┼─────────┼──────┼──────┼──────┼────────┤               ├─────────┼─────────┼────────┼─────────┼─────────┼──────┤
+//    │     │   no    │  no  │  no  │  no  │   no   │               │ EH_TXT  │ MS_BTN4 │ EH_TXT │ EH_TXT  │ MS_BTN5 │ mstp │
+//    └─────┴─────────┼──────┼──────┼──────┼────────┼─────┬─────────┼─────────┼─────────┼────────┼─────────┼─────────┴──────┘
+//                    │      │      │      │        │     │ MS_BTN2 │ MS_BTN1 │ MS_BTN3 │  mstp  │  mply   │
+//                    └──────┴──────┴──────┴────────┼─────┼─────────┼─────────┼─────────┴────────┴─────────┘
+//                                                  │     │         │         │
+//                                                  └─────┘         └─────────┘
+[_MOUSE] = LAYOUT(
+  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,                     KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
+  KC_TRNS , QK_BOOT , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,                     KC_MUTE , KC_MPRV , KC_VOLD , KC_VOLU , KC_MNXT , KC_MUTE,
+  KC_TRNS , KC_LGUI , KC_LALT , KC_LCTL , KC_LSFT , EH_SNP  ,                     MS_BTN3 , MS_BTN1 , EH_SCR  , MS_BTN2 , EH_SNP  , KC_MPLY,
+  KC_TRNS , KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   ,                     EH_TXT  , MS_BTN4 , EH_TXT  , EH_TXT  , MS_BTN5 , KC_MSTP,
+                      _______ , _______ , _______ , _______ , _______ , MS_BTN2 , MS_BTN1 , MS_BTN3 , KC_MSTP , KC_MPLY                    ,
+                                                              _______ ,           _______
+),
 
-	[_LDR_DEL] = LAYOUT(
-KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
-KC_LBRC, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   QK_BOOT, KC_RCBR,
-KC_COLN, KC_A,    KC_R,    KC_S,    KC_T,    KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
-KC_LPRN, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_TRNS,
-_______,  _______,  KC_APP, KC_SPC, KC_TAB, _______, _______, _______,  _______,  _______,
-									_______, _______
-	),
+//    ┌───┬───┬───┬───┬───┬─────┐           ┌──────┬──────┬──────┬─────┬──────┬───┐
+//    │ ` │ 1 │ 2 │ 3 │ 4 │  5  │           │  6   │  7   │  8   │  9  │  0   │ - │
+//    ├───┼───┼───┼───┼───┼─────┤           ├──────┼──────┼──────┼─────┼──────┼───┤
+//    │ [ │ ~ │ & │ + │ ! │  @  │           │      │      │ bspc │ del │  '   │ ] │
+//    ├───┼───┼───┼───┼───┼─────┤           ├──────┼──────┼──────┼─────┼──────┼───┤
+//    │ : │ ^ │ = │ _ │ $ │  *  │           │ rgui │ left │ down │ up  │ rght │ ; │
+//    ├───┼───┼───┼───┼───┼─────┤           ├──────┼──────┼──────┼─────┼──────┼───┤
+//    │ ( │ < │ | │ - │ > │  #  │           │      │      │  ,   │  .  │  /   │ ) │
+//    └───┴───┼───┼───┼───┼─────┼─────┬─────┼──────┼──────┼──────┼─────┼──────┴───┘
+//            │ " │ ? │ \ │ spc │  %  │     │      │      │  {   │  }  │
+//            └───┴───┴───┴─────┼─────┼─────┼──────┼──────┴──────┴─────┘
+//                              │     │     │      │
+//                              └─────┘     └──────┘
+[_SYM] = LAYOUT(
+  KC_GRV  , KC_1    , KC_2    , KC_3    , KC_4    , KC_5    ,                     KC_6    , KC_7    , KC_8    , KC_9    , KC_0     , KC_MINS,
+  KC_LBRC , KC_TILD , KC_AMPR , KC_PLUS , KC_EXLM , KC_AT   ,                     KC_TRNS , KC_TRNS , KC_BSPC , KC_DEL  , KC_QUOT  , KC_RBRC,
+  KC_COLN , KC_CIRC , KC_EQL  , KC_UNDS , KC_DLR  , KC_ASTR ,                     KC_RGUI , KC_LEFT , KC_DOWN , KC_UP   , KC_RIGHT , KC_SCLN,
+  KC_LPRN , KC_LABK , KC_PIPE , KC_MINS , KC_RABK , KC_HASH ,                     KC_TRNS , KC_TRNS , KC_COMM , KC_DOT  , KC_SLSH  , KC_RPRN,
+                      KC_DQUO , KC_QUES , KC_BSLS , KC_SPC  , KC_PERC , _______ , _______ , _______ , KC_LCBR , KC_RCBR                     ,
+                                                              _______ ,           _______
+),
 
-	[_REPL] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,         KC_TRNS,         KC_TRNS,          KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_TRNS, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,            KC_J,            KC_L,             KC_U,    KC_Y,    KC_QUOT, KC_TRNS,
-KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI,         KC_M,            KC_N,             KC_E,    KC_I,    KC_O,    KC_TRNS,
-KC_TRNS, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,            KC_K,            KC_H,             KC_COMM, KC_DOT,  KC_SLSH, KC_TRNS,
-_______, _______, KC_LSFT, KC_LSFT, KC_LSFT, LT(_LDR_ENT,KC_ENT), LT(_SYM,KC_BSPC), LT(_LDR_DEL,KC_DEL), _______, _______,
-									_______, _______
-	),
+//    ┌─────┬────┬─────┬─────┬─────┬─────┐           ┌──────┬──────┬──────┬──────┬─────────┬─────┐
+//    │ f12 │ f1 │ f2  │ f3  │ f4  │ f5  │           │  f6  │  f7  │  f8  │  f9  │   f10   │ f11 │
+//    ├─────┼────┼─────┼─────┼─────┼─────┤           ├──────┼──────┼──────┼──────┼─────────┼─────┤
+//    │  [  │ q  │  w  │  f  │  p  │  b  │           │  no  │  no  │  no  │  no  │ QK_BOOT │  }  │
+//    ├─────┼────┼─────┼─────┼─────┼─────┤           ├──────┼──────┼──────┼──────┼─────────┼─────┤
+//    │  :  │ a  │  r  │  s  │  t  │  g  │           │ rgui │ lsft │ lctl │ lalt │  lgui   │     │
+//    ├─────┼────┼─────┼─────┼─────┼─────┤           ├──────┼──────┼──────┼──────┼─────────┼─────┤
+//    │  (  │ z  │  x  │  c  │  d  │  v  │           │  no  │  no  │  no  │  no  │   no    │     │
+//    └─────┴────┼─────┼─────┼─────┼─────┼─────┬─────┼──────┼──────┼──────┼──────┼─────────┴─────┘
+//               │     │     │ app │ spc │ tab │     │      │      │      │      │
+//               └─────┴─────┴─────┴─────┼─────┼─────┼──────┼──────┴──────┴──────┘
+//                                       │     │     │      │
+//                                       └─────┘     └──────┘
+[_LDR_DEL] = LAYOUT(
+  KC_F12  , KC_F1 , KC_F2   , KC_F3   , KC_F4  , KC_F5  ,                     KC_F6   , KC_F7   , KC_F8   , KC_F9   , KC_F10  , KC_F11 ,
+  KC_LBRC , KC_Q  , KC_W    , KC_F    , KC_P   , KC_B   ,                     KC_NO   , KC_NO   , KC_NO   , KC_NO   , QK_BOOT , KC_RCBR,
+  KC_COLN , KC_A  , KC_R    , KC_S    , KC_T   , KC_G   ,                     KC_RGUI , KC_LSFT , KC_LCTL , KC_LALT , KC_LGUI , KC_TRNS,
+  KC_LPRN , KC_Z  , KC_X    , KC_C    , KC_D   , KC_V   ,                     KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_NO   , KC_TRNS,
+                    _______ , _______ , KC_APP , KC_SPC , KC_TAB  , _______ , _______ , _______ , _______ , _______                    ,
+                                                          _______ ,           _______
+),
 
-	[_REPR] = LAYOUT(
-KC_TRNS, KC_TRNS, KC_TRNS,           KC_TRNS,         KC_TRNS,           KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
-KC_TRNS, KC_Q,    KC_W,              KC_F,            KC_P,              KC_B,    KC_J,    KC_L,    KC_U,    KC_Y,    KC_QUOT, KC_TRNS,
-KC_TRNS, KC_A,    KC_R,              KC_S,            KC_T,              KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
-KC_TRNS, KC_Z,    KC_X,              KC_C,            KC_D,              KC_V,    KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, KC_TRNS,
-_______, _______, LT(_LDR_ESC,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT, KC_LSFT, KC_LSFT, _______, _______,
-																_______, _______
-	),
+//    ┌─────┬──────┬──────┬──────┬──────┬──────┐                          ┌────────────────┬───────────────────┬─────┬─────┬─────┬─────┐
+//    │     │      │      │      │      │      │                          │                │                   │     │     │     │     │
+//    ├─────┼──────┼──────┼──────┼──────┼──────┤                          ├────────────────┼───────────────────┼─────┼─────┼─────┼─────┤
+//    │     │  q   │  w   │  f   │  p   │  b   │                          │       j        │         l         │  u  │  y  │  '  │     │
+//    ├─────┼──────┼──────┼──────┼──────┼──────┤                          ├────────────────┼───────────────────┼─────┼─────┼─────┼─────┤
+//    │     │ lgui │ lalt │ lctl │ lsft │ rgui │                          │       m        │         n         │  e  │  i  │  o  │     │
+//    ├─────┼──────┼──────┼──────┼──────┼──────┤                          ├────────────────┼───────────────────┼─────┼─────┼─────┼─────┤
+//    │     │  z   │  x   │  c   │  d   │  v   │                          │       k        │         h         │  ,  │  .  │  /  │     │
+//    └─────┴──────┼──────┼──────┼──────┼──────┼──────┬───────────────────┼────────────────┼───────────────────┼─────┼─────┼─────┴─────┘
+//                 │      │      │ lsft │ lsft │ lsft │ LT(_LDR_ENT, ent) │ LT(_SYM, bspc) │ LT(_LDR_DEL, del) │     │     │
+//                 └──────┴──────┴──────┴──────┼──────┼───────────────────┼────────────────┼───────────────────┴─────┴─────┘
+//                                             │      │                   │                │
+//                                             └──────┘                   └────────────────┘
+[_REPL] = LAYOUT(
+  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS ,                                  KC_TRNS           , KC_TRNS              , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
+  KC_TRNS , KC_Q    , KC_W    , KC_F    , KC_P    , KC_B    ,                                  KC_J              , KC_L                 , KC_U    , KC_Y    , KC_QUOT , KC_TRNS,
+  KC_TRNS , KC_LGUI , KC_LALT , KC_LCTL , KC_LSFT , KC_RGUI ,                                  KC_M              , KC_N                 , KC_E    , KC_I    , KC_O    , KC_TRNS,
+  KC_TRNS , KC_Z    , KC_X    , KC_C    , KC_D    , KC_V    ,                                  KC_K              , KC_H                 , KC_COMM , KC_DOT  , KC_SLSH , KC_TRNS,
+                      _______ , _______ , KC_LSFT , KC_LSFT , KC_LSFT , LT(_LDR_ENT, KC_ENT) , LT(_SYM, KC_BSPC) , LT(_LDR_DEL, KC_DEL) , _______ , _______                    ,
+                                                              _______ ,                        _______
+),
+
+//    ┌─────┬─────┬─────┬─────┬───────────────────┬───────────────┐                        ┌──────┬──────┬──────┬──────┬──────┬─────┐
+//    │     │     │     │     │                   │               │                        │      │      │      │      │      │     │
+//    ├─────┼─────┼─────┼─────┼───────────────────┼───────────────┤                        ├──────┼──────┼──────┼──────┼──────┼─────┤
+//    │     │  q  │  w  │  f  │         p         │       b       │                        │  j   │  l   │  u   │  y   │  '   │     │
+//    ├─────┼─────┼─────┼─────┼───────────────────┼───────────────┤                        ├──────┼──────┼──────┼──────┼──────┼─────┤
+//    │     │  a  │  r  │  s  │         t         │       g       │                        │ rgui │ lsft │ lctl │ lalt │ lgui │     │
+//    ├─────┼─────┼─────┼─────┼───────────────────┼───────────────┤                        ├──────┼──────┼──────┼──────┼──────┼─────┤
+//    │     │  z  │  x  │  c  │         d         │       v       │                        │  k   │  h   │  ,   │  .   │  /   │     │
+//    └─────┴─────┼─────┼─────┼───────────────────┼───────────────┼─────────────────┬──────┼──────┼──────┼──────┼──────┼──────┴─────┘
+//                │     │     │ LT(_LDR_ESC, esc) │ LT(_NAV, spc) │ LT(_MOUSE, tab) │ lsft │ lsft │ lsft │      │      │
+//                └─────┴─────┴───────────────────┴───────────────┼─────────────────┼──────┼──────┼──────┴──────┴──────┘
+//                                                                │                 │      │      │
+//                                                                └─────────────────┘      └──────┘
+[_REPR] = LAYOUT(
+  KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS              , KC_TRNS          ,                                KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS , KC_TRNS,
+  KC_TRNS , KC_Q    , KC_W    , KC_F    , KC_P                 , KC_B             ,                                KC_J    , KC_L    , KC_U    , KC_Y    , KC_QUOT , KC_TRNS,
+  KC_TRNS , KC_A    , KC_R    , KC_S    , KC_T                 , KC_G             ,                                KC_RGUI , KC_LSFT , KC_LCTL , KC_LALT , KC_LGUI , KC_TRNS,
+  KC_TRNS , KC_Z    , KC_X    , KC_C    , KC_D                 , KC_V             ,                                KC_K    , KC_H    , KC_COMM , KC_DOT  , KC_SLSH , KC_TRNS,
+                      _______ , _______ , LT(_LDR_ESC, KC_ESC) , LT(_NAV, KC_SPC) , LT(_MOUSE, KC_TAB) , KC_LSFT , KC_LSFT , KC_LSFT , _______ , _______                    ,
+                                                                                    _______            ,           _______
+)
 };
 // clang-format on
 
