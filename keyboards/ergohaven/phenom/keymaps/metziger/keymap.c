@@ -9,8 +9,8 @@
 #define _MOUSE   _FOUR
 #define _SYM     _FIVE
 #define _LDR_DEL _SIX
-#define _REPL    _SEVEN
-#define _REPR    _EIGHT
+#define _REP_L    _SEVEN
+#define _REP_R    _EIGHT
 #define _LDR_L   _NINE
 #define _LDR_R   _TEN
 
@@ -26,7 +26,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //    ┌───┬───────────────┬───────────────┬───────────────┬───────────────────┬───────────────┐                                     ┌────────────────┬───────────────────┬───────────────┬───────────────┬───────────────┬───┐
 //    │ ` │ LT(_LDR_L, 1) │ LT(_LDR_L, 2) │ LT(_LDR_L, 3) │   LT(_LDR_L, 4)   │ LT(_LDR_L, 5) │                                     │ LT(_LDR_R, 6)  │   LT(_LDR_R, 7)   │ LT(_LDR_R, 8) │ LT(_LDR_R, 9) │ LT(_LDR_R, 0) │ - │
 //    ├───┼───────────────┼───────────────┼───────────────┼───────────────────┼───────────────┤                                     ├────────────────┼───────────────────┼───────────────┼───────────────┼───────────────┼───┤
-//    │ [ │       q       │       w       │       f       │   LT(_REPL, p)    │       b       │                                     │       j        │   LT(_REPR, l)    │       u       │       y       │       '       │ ] │
+//    │ [ │       q       │       w       │       f       │   LT(_REP_L, p)   │       b       │                                     │       j        │   LT(_REP_R, l)   │       u       │       y       │       '       │ ] │
 //    ├───┼───────────────┼───────────────┼───────────────┼───────────────────┼───────────────┤                                     ├────────────────┼───────────────────┼───────────────┼───────────────┼───────────────┼───┤
 //    │ : │   LGUI_T(a)   │   LALT_T(r)   │   LCTL_T(s)   │     LSFT_T(t)     │   RGUI_T(g)   │                                     │   RGUI_T(m)    │     LSFT_T(n)     │   LCTL_T(e)   │   LALT_T(i)   │   LGUI_T(o)   │ ; │
 //    ├───┼───────────────┼───────────────┼───────────────┼───────────────────┼───────────────┤                                     ├────────────────┼───────────────────┼───────────────┼───────────────┼───────────────┼───┤
@@ -38,7 +38,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //                                                                                            └─────────────────┘                   └────────────────┘
 [_BASE] = LAYOUT(
   KC_GRV  , LT(_LDR_L, KC_1) , LT(_LDR_L, KC_2) , LT(_LDR_L, KC_3) , LT(_LDR_L, KC_4)     , LT(_LDR_L, KC_5) ,                                             LT(_LDR_R, KC_6)  , LT(_LDR_R, KC_7)     , LT(_LDR_R, KC_8) , LT(_LDR_R, KC_9) , LT(_LDR_R, KC_0) , KC_MINS,
-  KC_LBRC , KC_Q             , KC_W             , KC_F             , LT(_REPL, KC_P)      , KC_B             ,                                             KC_J              , LT(_REPR, KC_L)      , KC_U             , KC_Y             , KC_QUOT          , KC_RBRC,
+  KC_LBRC , KC_Q             , KC_W             , KC_F             , LT(_REP_L, KC_P)     , KC_B             ,                                             KC_J              , LT(_REP_R, KC_L)     , KC_U             , KC_Y             , KC_QUOT          , KC_RBRC,
   KC_COLN , LGUI_T(KC_A)     , LALT_T(KC_R)     , LCTL_T(KC_S)     , LSFT_T(KC_T)         , RGUI_T(KC_G)     ,                                             RGUI_T(KC_M)      , LSFT_T(KC_N)         , LCTL_T(KC_E)     , LALT_T(KC_I)     , LGUI_T(KC_O)     , KC_SCLN,
   KC_LPRN , KC_Z             , KC_X             , KC_C             , KC_D                 , KC_V             ,                                             KC_K              , KC_H                 , KC_COMM          , KC_DOT           , KC_SLSH          , KC_RPRN,
                                KC_DQUO          , KC_QUES          , LT(_LDR_ESC, KC_ESC) , LT(_NAV, KC_SPC) , LT(_MOUSE, KC_TAB) , LT(_LDR_ENT, KC_ENT) , LT(_SYM, KC_BSPC) , LT(_LDR_DEL, KC_DEL) , KC_LCBR          , KC_RCBR                                      ,
@@ -190,7 +190,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //                 └──────┴──────┴──────┴──────┼──────┼─────────────────┼────────────────┼───────────────────┴─────┴─────┘
 //                                             │      │                 │                │
 //                                             └──────┘                 └────────────────┘
-[_REPL] = LAYOUT(
+[_REP_L] = LAYOUT(
   KC_GRV  , KC_1    , KC_2    , KC_3    , KC_4    , KC_5    ,                                KC_6              , KC_7                 , KC_8    , KC_9    , KC_0    , KC_MINS,
   KC_TRNS , KC_Q    , KC_W    , KC_F    , KC_P    , KC_B    ,                                KC_J              , KC_L                 , KC_U    , KC_Y    , KC_QUOT , KC_TRNS,
   KC_TRNS , KC_LGUI , KC_LALT , KC_LCTL , KC_LSFT , KC_RGUI ,                                KC_M              , KC_N                 , KC_E    , KC_I    , KC_O    , KC_TRNS,
@@ -212,7 +212,7 @@ const uint16_t PROGMEM keymaps[][MATRIX_ROWS][MATRIX_COLS] = {
 //              └─────┴─────┴───────────────────┴───────────────┼─────────────────┼──────┼──────┼──────┴──────┴──────┘
 //                                                              │                 │      │      │
 //                                                              └─────────────────┘      └──────┘
-[_REPR] = LAYOUT(
+[_REP_R] = LAYOUT(
   KC_GRV  , KC_1 , KC_2    , KC_3    , KC_4                 , KC_5             ,                                KC_6    , KC_7    , KC_8    , KC_9    , KC_0    , KC_MINS,
   KC_TRNS , KC_Q , KC_W    , KC_F    , KC_P                 , KC_B             ,                                KC_J    , KC_L    , KC_U    , KC_Y    , KC_QUOT , KC_TRNS,
   KC_TRNS , KC_A , KC_R    , KC_S    , KC_T                 , KC_G             ,                                KC_RGUI , KC_LSFT , KC_LCTL , KC_LALT , KC_LGUI , KC_TRNS,
@@ -276,8 +276,8 @@ const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_LDR_ENT]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_SYM] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_LDR_DEL] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [_REPL] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [_REPR] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [_REP_L] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [_REP_R] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_LDR_L]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_LDR_R]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
 };
@@ -446,11 +446,11 @@ int get_ru_sym(int eng_sym) {
         case KC_Q: return RU_TSE;
         case KC_W: return RU_KA;
         case KC_F: return RU_EL;
-        case LT(_REPL, KC_P): return RU_BE;
+        case LT(_REP_L, KC_P): return RU_BE;
         case KC_P: return RU_BE;
         case KC_B: return RU_SHTI;
         case KC_J: return RU_HARD;
-        case LT(_REPR, KC_L): return RU_YERU;
+        case LT(_REP_R, KC_L): return RU_YERU;
         case KC_L: return RU_YERU;
         case KC_U: return RU_YA;
         case KC_Y: return RU_E;
