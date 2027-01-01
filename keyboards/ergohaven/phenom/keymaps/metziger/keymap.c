@@ -3,12 +3,12 @@
 #include "src/eh_pointing.h"
 #include "keymap_russian.h"
 
-#define _VIM1 _LOWER
+#define _LDR_ESC _LOWER
 #define _NAV   _RAISE
-#define _VIM2  _ADJUST
+#define _LDR_ENT  _ADJUST
 #define _MOUSE _FOUR
 #define _SYM   _FIVE
-#define _VIM3   _SIX
+#define _LDR_DEL   _SIX
 #define _REPL  _SEVEN
 #define _REPR  _EIGHT
 
@@ -26,11 +26,11 @@ KC_GRV,  KC_1,         KC_2,          KC_3,              KC_4,            KC_5, 
 KC_LBRC, KC_Q,         KC_W,          KC_F,              LT(_REPL,KC_P),  KC_B,              KC_J,            LT(_REPR,KC_L),  KC_U,             KC_Y,          KC_QUOT,      KC_RBRC,
 KC_COLN, LGUI_T(KC_A), LALT_T(KC_R),  LCTL_T(KC_S),      LSFT_T(KC_T),    RGUI_T(KC_G),      RGUI_T(KC_M),    LSFT_T(KC_N),    LCTL_T(KC_E),     LALT_T(KC_I),  LGUI_T(KC_O), KC_SCLN,
 KC_LPRN, KC_Z,         KC_X,          KC_C,              KC_D,            KC_V,              KC_K,            KC_H,            KC_COMM,          KC_DOT,        KC_SLSH,      KC_RPRN,
-         KC_DQUO, KC_QUES, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_VIM3,KC_DEL),            KC_LCBR,       KC_RCBR,
+         KC_DQUO, KC_QUES, LT(_LDR_ESC,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), LT(_LDR_ENT,KC_ENT), LT(_SYM,KC_BSPC), LT(_LDR_DEL,KC_DEL),            KC_LCBR,       KC_RCBR,
                                                                                     KC_MUTE, KC_MUTE
     ),
 
-    [_VIM1] = LAYOUT(
+    [_LDR_ESC] = LAYOUT(
 KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6, KC_F7, KC_F8,   KC_F9,  KC_F10,  KC_F11,
 KC_TRNS, QK_BOOT, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_J,  KC_L,  KC_U,    KC_Y,   KC_QUOT, KC_RBRC,
 KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI, KC_M,  KC_N,  KC_E,    KC_I,   KC_O,    KC_SCLN,
@@ -48,7 +48,7 @@ KC_TRNS, KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_NO,   KC_INS,  KC_HOME, KC_PGDN,
                                              _______, _______
     ),
 
-	[_VIM2] = LAYOUT(
+	[_LDR_ENT] = LAYOUT(
 KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,
 KC_LBRC, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   QK_BOOT, KC_RCBR,
 KC_COLN, KC_A,    KC_R,    KC_S,    KC_T,    KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
@@ -74,7 +74,7 @@ KC_LPRN, KC_LABK, KC_PIPE, KC_MINS, KC_RABK, KC_HASH, KC_TRNS, KC_TRNS, KC_COMM,
                                              _______, _______
 	),
 
-	[_VIM3] = LAYOUT(
+	[_LDR_DEL] = LAYOUT(
 KC_F12,  KC_F1,   KC_F2,   KC_F3,   KC_F4,   KC_F5,   KC_F6,   KC_F7,   KC_F8,   KC_F9,   KC_F10,  KC_F11,
 KC_LBRC, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,    KC_NO,   KC_NO,   KC_NO,   KC_NO,   QK_BOOT, KC_RCBR,
 KC_COLN, KC_A,    KC_R,    KC_S,    KC_T,    KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
@@ -88,7 +88,7 @@ KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS, KC_TRNS,         KC_TRNS,         K
 KC_TRNS, KC_Q,    KC_W,    KC_F,    KC_P,    KC_B,            KC_J,            KC_L,             KC_U,    KC_Y,    KC_QUOT, KC_TRNS,
 KC_TRNS, KC_LGUI, KC_LALT, KC_LCTL, KC_LSFT, KC_RGUI,         KC_M,            KC_N,             KC_E,    KC_I,    KC_O,    KC_TRNS,
 KC_TRNS, KC_Z,    KC_X,    KC_C,    KC_D,    KC_V,            KC_K,            KC_H,             KC_COMM, KC_DOT,  KC_SLSH, KC_TRNS,
-_______, _______, KC_LSFT, KC_LSFT, KC_LSFT, LT(_VIM2,KC_ENT), LT(_SYM,KC_BSPC), LT(_VIM3,KC_DEL), _______, _______,
+_______, _______, KC_LSFT, KC_LSFT, KC_LSFT, LT(_LDR_ENT,KC_ENT), LT(_SYM,KC_BSPC), LT(_LDR_DEL,KC_DEL), _______, _______,
 									_______, _______
 	),
 
@@ -97,7 +97,7 @@ KC_TRNS, KC_TRNS, KC_TRNS,           KC_TRNS,         KC_TRNS,           KC_TRNS
 KC_TRNS, KC_Q,    KC_W,              KC_F,            KC_P,              KC_B,    KC_J,    KC_L,    KC_U,    KC_Y,    KC_QUOT, KC_TRNS,
 KC_TRNS, KC_A,    KC_R,              KC_S,            KC_T,              KC_G,    KC_RGUI, KC_LSFT, KC_LCTL, KC_LALT, KC_LGUI, KC_TRNS,
 KC_TRNS, KC_Z,    KC_X,              KC_C,            KC_D,              KC_V,    KC_K,    KC_H,    KC_COMM, KC_DOT,  KC_SLSH, KC_TRNS,
-_______, _______, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT, KC_LSFT, KC_LSFT, _______, _______,
+_______, _______, LT(_LDR_ESC,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT, KC_LSFT, KC_LSFT, _______, _______,
 																_______, _______
 	),
 };
@@ -106,12 +106,12 @@ _______, _______, LT(_VIM1,KC_ESC), LT(_NAV,KC_SPC), LT(_MOUSE,KC_TAB), KC_LSFT,
 #ifdef ENCODER_MAP_ENABLE
 const uint16_t PROGMEM encoder_map[][NUM_ENCODERS][NUM_DIRECTIONS] = {
     [_BASE]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [_VIM1] = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI), ENCODER_CCW_CW(RGB_VAD, RGB_VAI)},
+    [_LDR_ESC] = {ENCODER_CCW_CW(RGB_VAD, RGB_VAI), ENCODER_CCW_CW(RGB_VAD, RGB_VAI)},
     [_NAV] = {ENCODER_CCW_CW(KC_LEFT, KC_RIGHT), ENCODER_CCW_CW(KC_LEFT, KC_RIGHT)},
     [_MOUSE]  = {ENCODER_CCW_CW(KC_WH_D, KC_WH_U), ENCODER_CCW_CW(KC_WH_D, KC_WH_U)},
-    [_VIM2]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [_LDR_ENT]  = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_SYM] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
-    [_VIM3] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
+    [_LDR_DEL] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_REPL] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
     [_REPR] = {ENCODER_CCW_CW(KC_VOLD, KC_VOLU), ENCODER_CCW_CW(KC_VOLD, KC_VOLU)},
 };
@@ -148,8 +148,8 @@ bool is_non_basic_symbol(uint16_t keycode) {
     return false;
 }
 
-void try_detecting_vim_layer(uint16_t keycode, keyrecord_t *record) {
-    if (!IS_LAYER_ON(_VIM1) && !IS_LAYER_ON(_VIM2) && !IS_LAYER_ON(_VIM3)) {
+void try_detecting_ldr_layer(uint16_t keycode, keyrecord_t *record) {
+    if (!IS_LAYER_ON(_LDR_ESC) && !IS_LAYER_ON(_LDR_ENT) && !IS_LAYER_ON(_LDR_DEL)) {
         return;
     }
 
@@ -203,11 +203,11 @@ void try_detecting_vim_layer(uint16_t keycode, keyrecord_t *record) {
 
     SEND_STRING(SS_LCTL(SS_LALT(SS_LSFT(SS_TAP(X_SPACE)))));
 
-    if (IS_LAYER_ON(_VIM1))
+    if (IS_LAYER_ON(_LDR_ESC))
         SEND_STRING(SS_TAP(X_1));
-    else if (IS_LAYER_ON(_VIM2))
+    else if (IS_LAYER_ON(_LDR_ENT))
         SEND_STRING(SS_TAP(X_2));
-    else if (IS_LAYER_ON(_VIM3))
+    else if (IS_LAYER_ON(_LDR_DEL))
         SEND_STRING(SS_TAP(X_3));
 
     // Re-press held mods AFTER the layer number so it arrives clean.
@@ -243,7 +243,7 @@ bool process_record_user(uint16_t keycode, keyrecord_t *record) {
         return false; // Skip further processing of this key
     }
 
-    try_detecting_vim_layer(keycode, record);
+    try_detecting_ldr_layer(keycode, record);
 
     const bool is_shift_on = (get_mods() | get_oneshot_mods()) & MOD_MASK_SHIFT;
     const bool is_ctrl_on = (get_mods() | get_oneshot_mods()) & MOD_MASK_CTRL;
