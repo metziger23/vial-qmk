@@ -322,11 +322,11 @@ void try_detecting_ldr_layer(uint16_t keycode, keyrecord_t *record) {
     SEND_STRING(SS_LCTL(SS_LALT(SS_LSFT(SS_TAP(X_SPACE)))));
 
     if (IS_LAYER_ON(_LDR_ESC))
-        SEND_STRING(SS_TAP(X_1));
+        SEND_STRING(SS_TAP(X_ESC));
     else if (IS_LAYER_ON(_LDR_ENT))
-        SEND_STRING(SS_TAP(X_2));
+        SEND_STRING(SS_TAP(X_ENT));
     else if (IS_LAYER_ON(_LDR_DEL))
-        SEND_STRING(SS_TAP(X_3));
+        SEND_STRING(SS_TAP(X_DEL));
 
     // Re-press held mods AFTER the layer number so it arrives clean.
     // Don't unregister — let the physical key release handle it,
